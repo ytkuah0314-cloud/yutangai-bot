@@ -15,14 +15,14 @@ async def process_expense(
     context: ContextTypes.DEFAULT_TYPE,
     data: dict,
 ) -> None:
-    amount   = float(data.get("amount", 0))
-    type_    = data.get("type", "expense")        # 'income' 或 'expense'
-    category = data.get("category", "其他支出")
-    account  = data.get("account", "银行卡")
-    notes    = data.get("description", "")
-    date_str = data.get("date", "")
-
     try:
+        amount   = float(data.get("amount", 0))
+        type_    = data.get("type", "expense")
+        category = data.get("category", "其他支出")
+        account  = data.get("account", "银行卡")
+        notes    = data.get("description", "")
+        date_str = data.get("date", "")
+
         await supabase.add_transaction(
             date=date_str,
             type_=type_,
@@ -34,8 +34,7 @@ async def process_expense(
     except Exception as e:
         logger.error(f"Supabase 写入失败: {e}")
         await update.message.reply_text(
-            f"⚠️ 记录失败，数据库写入出错：{e}\n\n"
-            f"识别结果：RM {format_amount(amount)} · {category} · {notes}"
+            f"⚠️ 记录失败：{e}"
         )
         return
 
@@ -48,6 +47,6 @@ async def process_expense(
         f"🏷️ 类别：{category}\n"
         f"💳 账户：{account}\n"
         f"📝 备注：{notes}\n"
-        f"📅 日期：{date_display}",
-        parse_mode="Markdown",
+        f"📅 日期：{date_display}"
+        # 不使用 parse_mode，避免用户数据中的特殊字符破坏消息
     )

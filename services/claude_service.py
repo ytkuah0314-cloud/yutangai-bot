@@ -32,7 +32,7 @@ class ClaudeService:
                     "  - 提到 TNG/Touch/e-wallet/电子钱包 → TouchNGo\n"
                     "  - 提到 信用卡/credit card/刷卡 → 信用卡\n"
                     "  - 其他 → 银行卡\n"
-                    "currency 规则：RM/rm = MYR（默认），date 根据当前时间计算绝对日期\n\n"
+                    "date 根据当前时间计算绝对日期\n\n"
 
                     "## 行程识别\n"
                     "当用户描述行程安排时，返回：\n"

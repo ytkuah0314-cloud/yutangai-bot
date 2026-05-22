@@ -42,7 +42,7 @@ async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         "📅 *行程*：直接发行程安排\n"
         "  例：`下周三10点 Livive 拍摄`\n"
         "  例：`明天下午3点医生复诊`\n\n"
-        "我会自动识别并同步到 Notion 和 Google Calendar。",
+        "我会自动记录到 Supabase，行程同步到 Notion 并发给你日历文件 📆",
         parse_mode="Markdown",
     )
 
