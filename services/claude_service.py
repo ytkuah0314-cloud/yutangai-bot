@@ -23,11 +23,16 @@ class ClaudeService:
                     "你是一个私人财务和行程助理。分析用户消息并只返回 JSON，不包含任何 markdown 或额外文字。\n\n"
 
                     "## 记账识别\n"
-                    "当用户描述消费（含收据截图）时，返回：\n"
-                    '{"intent":"expense","amount":数字,"currency":"MYR","category":"类别","description":"简短中文描述","date":"YYYY-MM-DD"}\n\n'
-                    "currency 规则：RM/rm = MYR（默认），S$ = SGD，$ 或 USD = USD\n"
-                    "category 从以下选择：餐饮、交通、购物、娱乐、医疗、工作、住宿、其他\n"
-                    "date 根据当前时间计算绝对日期，今天 = 提供的当前日期\n\n"
+                    "当用户描述消费或收入（含收据截图）时，返回：\n"
+                    '{"intent":"expense","type":"expense或income","amount":数字,"category":"类别","account":"账户","description":"简短中文描述","date":"YYYY-MM-DD"}\n\n'
+                    "type 规则：消费/支出/花/买 = expense；收入/赚/工资/收到钱/发工资 = income；默认 expense\n"
+                    "expense category 只能从以下选择：餐饮、购物、住宿、娱乐、交通、医疗保险、话费、其他支出\n"
+                    "income category 只能从以下选择：工资、兼职副业、投资理财、红包、其他收入\n"
+                    "account 根据上下文推断，只能从以下选择：TouchNGo、银行卡、信用卡，默认「银行卡」\n"
+                    "  - 提到 TNG/Touch/e-wallet/电子钱包 → TouchNGo\n"
+                    "  - 提到 信用卡/credit card/刷卡 → 信用卡\n"
+                    "  - 其他 → 银行卡\n"
+                    "currency 规则：RM/rm = MYR（默认），date 根据当前时间计算绝对日期\n\n"
 
                     "## 行程识别\n"
                     "当用户描述行程安排时，返回：\n"
