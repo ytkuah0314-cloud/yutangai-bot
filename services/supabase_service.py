@@ -38,4 +38,6 @@ class SupabaseService:
             )
             resp.raise_for_status()
             rows = resp.json()
+            if not isinstance(rows, list):
+                return {}
             return rows[0] if rows else {}

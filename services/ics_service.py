@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import pytz
 
@@ -18,7 +18,7 @@ class ICSService:
 
         dtstart  = utc_dt.strftime("%Y%m%dT%H%M%SZ")
         dtend    = end_dt.strftime("%Y%m%dT%H%M%SZ")
-        dtstamp  = datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+        dtstamp  = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         uid      = f"{uuid.uuid4()}@yutangai"
 
         safe_title = self._esc(title)
@@ -40,10 +40,20 @@ class ICSService:
             "END:VEVENT\r\n"
             "END:VCALENDAR\r\n"
         )
-        return ics.encode("utf-8")
+        folded = self._fold(ics)
+        return folded.encode("utf-8")
 
     def _parse_dt(self, dt_str: str) -> datetime:
-        clean = dt_str.replace("Z", "").split("+")[0]
+        # 带 Z 后缀 = UTC
+        if dt_str.endswith("Z"):
+            clean = dt_str[:-1]
+            dt = datetime.fromisoformat(clean)
+            return pytz.utc.localize(dt)
+        # 带 +HH:MM 偏移（跳过日期部分检查）
+        if len(dt_str) > 10 and "+" in dt_str[10:]:
+            return datetime.fromisoformat(dt_str)
+        # 无时区
+        clean = dt_str
         if "T" in clean:
             dt = datetime.fromisoformat(clean)
         else:
@@ -54,4 +64,31 @@ class ICSService:
 
     @staticmethod
     def _esc(text: str) -> str:
-        return text.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;").replace("\n", "\\n")
+        return (text
+            .replace("\\", "\\\\")
+            .replace("\r\n", "\\n")
+            .replace("\r", "")
+            .replace("\n", "\\n")
+            .replace(",", "\\,")
+            .replace(";", "\\;")
+        )
+
+    @staticmethod
+    def _fold(ics_str: str) -> str:
+        """RFC 5545 §3.1：超过75字节的行必须折叠（CRLF + 空格）。"""
+        result = []
+        for line in ics_str.split("\r\n"):
+            encoded = line.encode("utf-8")
+            if len(encoded) <= 75:
+                result.append(line)
+                continue
+            chunks = []
+            while len(line.encode("utf-8")) > 75:
+                cut = 75
+                while len(line[:cut].encode("utf-8")) > 75:
+                    cut -= 1
+                chunks.append(line[:cut])
+                line = " " + line[cut:]
+            chunks.append(line)
+            result.append("\r\n".join(chunks))
+        return "\r\n".join(result)
