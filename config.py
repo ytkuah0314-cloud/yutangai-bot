@@ -5,22 +5,20 @@ load_dotenv()
 
 class Config:
     # Telegram
-    TELEGRAM_TOKEN             = os.environ["TELEGRAM_BOT_TOKEN"]
-    TELEGRAM_ALLOWED_USER_ID   = int(os.environ.get("TELEGRAM_ALLOWED_USER_ID", "0"))
+    TELEGRAM_TOKEN           = os.environ["TELEGRAM_BOT_TOKEN"]
+    TELEGRAM_ALLOWED_USER_ID = int(os.environ.get("TELEGRAM_ALLOWED_USER_ID", "0"))
 
     # Claude / Anthropic
     ANTHROPIC_API_KEY = os.environ["ANTHROPIC_API_KEY"]
     CLAUDE_MODEL      = os.environ.get("CLAUDE_MODEL", "claude-sonnet-4-6")
 
-    # Notion
+    # Notion（仅行程）
     NOTION_TOKEN          = os.environ["NOTION_TOKEN"]
-    NOTION_EXPENSE_DB_ID  = os.environ["NOTION_EXPENSE_DB_ID"]
-    NOTION_SCHEDULE_DB_ID = os.environ["NOTION_SCHEDULE_DB_ID"]
+    NOTION_SCHEDULE_DB_ID = os.environ["NOTION_SCHEDULE_DB"]
 
-    # Google Calendar
-    GOOGLE_CALENDAR_ID      = os.environ.get("GOOGLE_CALENDAR_ID", "primary")
-    GOOGLE_CREDENTIALS_JSON = os.environ.get("GOOGLE_CREDENTIALS_JSON", "")
-    GOOGLE_TOKEN_JSON       = os.environ.get("GOOGLE_TOKEN_JSON", "")
+    # Supabase（记账）
+    SUPABASE_URL        = os.environ["SUPABASE_URL"]
+    SUPABASE_SECRET_KEY = os.environ["SUPABASE_SECRET_KEY"]
 
     # 通用
     TIMEZONE         = os.environ.get("TIMEZONE", "Asia/Kuala_Lumpur")
