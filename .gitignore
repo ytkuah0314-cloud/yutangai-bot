@@ -10,3 +10,15 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+
+# 含有硬编码密钥的一次性脚本（不上传）
+create_tables.py
+import_all_transactions.py
+import_may2026.py
+
+# 日志文件
+bot_stdout.txt
+bot_stdout2.txt
+bot_stderr.txt
+bot_stderr2.txt
+*.log

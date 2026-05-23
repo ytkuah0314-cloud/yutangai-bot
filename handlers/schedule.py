@@ -1,7 +1,6 @@
-import io
 import logging
 
-from telegram import InputFile, Update
+from telegram import Update
 from telegram.ext import ContextTypes
 from telegram.helpers import escape_markdown
 
@@ -50,15 +49,16 @@ async def process_schedule(
         disable_web_page_preview=True,
     )
 
-    # 发送 .ics 日历文件
+    # 发送两种日历链接
     try:
-        ics_bytes = ics_svc.generate(title, dt_str, description)
-        date_part = dt_str[:10] if len(dt_str) >= 10 else "unknown"
-        filename  = f"event_{date_part}.ics"
-        await update.message.reply_document(
-            document=InputFile(io.BytesIO(ics_bytes), filename=filename),
-            caption="📅 点击文件直接加入 iPhone 日历",
+        gcal_url = ics_svc.get_gcal_url(title, dt_str, description)
+        ics_url  = await ics_svc.get_ics_url(title, dt_str, description)
+        await update.message.reply_text(
+            f"🗓 [加入 Google 日历]({gcal_url})  _(Telegram 内直接可用)_\n"
+            f"📥 [下载 .ics]({ics_url})  _(Safari 打开自动加入 iPhone 日历)_",
+            parse_mode="Markdown",
+            disable_web_page_preview=True,
         )
     except Exception as e:
-        logger.error(f"ICS 生成失败: {e}")
-        await update.message.reply_text(f"⚠️ 日历文件生成失败：{e}")
+        logger.error(f"日历链接生成失败: {e}")
+        await update.message.reply_text(f"⚠️ 日历链接生成失败：{e}")

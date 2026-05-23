@@ -1,10 +1,10 @@
 """
 Notion 行程数据库服务
 
-行程数据库需要的属性（Property 名称和类型需与此处一致）：
-  标题    → Title
-  日期时间 → Date（开启 Include time）
-  描述    → Rich Text
+行程数据库属性（与实际 Notion 数据库列名一致）：
+  Name → Title
+  Date → Date
+  Text → Rich Text
 """
 
 import httpx
@@ -34,9 +34,9 @@ class NotionService:
         payload = {
             "parent": {"database_id": Config.NOTION_SCHEDULE_DB_ID},
             "properties": {
-                "标题":    {"title":     [{"text": {"content": title}}]},
-                "日期时间": {"date":      {"start": dt_str}},
-                "描述":    {"rich_text": [{"text": {"content": description}}]},
+                "标题": {"title":     [{"text": {"content": title}}]},
+                "Date": {"date":      {"start": dt_str}},
+                "Text": {"rich_text": [{"text": {"content": description}}]},
             },
         }
         async with httpx.AsyncClient(timeout=15) as client:
