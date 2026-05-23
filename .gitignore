@@ -16,6 +16,9 @@ create_tables.py
 import_all_transactions.py
 import_may2026.py
 
+# 内部规划文档（含敏感信息）
+docs/superpowers/
+
 # 日志文件
 bot_stdout.txt
 bot_stdout2.txt
