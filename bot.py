@@ -119,10 +119,6 @@ def main() -> None:
     app.add_handler(MessageHandler(filters.PHOTO, handle_photo))
 
     logger.info("Bot 已启动，开始轮询…")
-    # Python 3.12+ no longer auto-creates an event loop via get_event_loop()
-    # in the main thread outside an async context; set one explicitly.
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
     app.run_polling(drop_pending_updates=True)
 
 
